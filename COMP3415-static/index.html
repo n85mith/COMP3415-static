@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareSight — Sign In</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: clamp(0.75rem, 3vw, 2rem);
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #0f172a;
+        }
+
+        .card {
+            background: white;
+            padding: clamp(1rem, 4vw, 2rem);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 400px;
+            min-width: 0;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            margin: 0 0 0.25rem;
+            font-size: 1.5rem;
+            color: #1e3a8a;
+        }
+
+        p.sub {
+            margin: 0 0 1.5rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.65rem;
+            margin-bottom: 1rem;
+            border: 1px solid #64748b;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 0.65rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .demo-box {
+            margin-top: 1.25rem;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .demo-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-grid{
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.35rem 0.75rem;
+            align-items: center;
+        }
+
+        .demo-grid code {
+            background: #e2e8f0;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            color: #0f172a;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .panel {
+            margin: 1.25rem 0;
+            padding: 1rem;
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            background: #475569;
+        }
+
+        .logout-btn:hover {
+            background: #334155;
+        }
+
+        .card.wide {
+            max-width: 72rem;
+        }
+
+        .obs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 1rem;
+        }
+
+        .obs-grid .full {
+            grid-column: 1 / -1;
+        }
+
+        select {
+            width: 100%;
+            padding: 0.65rem;
+            margin-bottom: 1rem;
+            border: 1px solid #64748b;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: white;
+        }
+
+        .field-invalid {
+            border-color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .field-msg {
+            color: #b91c1c;
+            font-size: 0.75rem;
+            margin: -0.75rem 0 0.75rem;
+        }
+
+        table.breakdown {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin: 0.75rem 0;
+        }
+
+        table.breakdown th,
+        table.breakdown td {
+            text-align: left;
+            padding: 0.4rem 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        table.breakdown tr.three td {
+            background: #fee2e2;
+            color: #991b1b;
+            font-weight: 700;
+        }
+
+        .risk {
+            display: inline-block;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .risk-Low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .risk-Low-medium {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .risk-Medium {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+        .risk-High {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .risk-none {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.65rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-head select {
+            width: auto;
+            margin: 0;
+            padding: 0.4rem;
+            font-size: 0.85rem;
+        }
+
+        #ward-list td,
+        #ward-list th {
+            white-space: nowrap;
+        }
+
+        #ward-list td:nth-child(4) {
+            white-space: normal;
+        }
+
+        details.add-patient {
+            margin: 0.5rem 0 1.5rem;
+        }
+
+        details.add-patient summary {
+            cursor: pointer;
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .muted {
+            color: #475569;
+            font-size: 0.85rem;
+        }
+
+        .alert {
+            margin: 0.75rem 0;
+            padding: 0.75rem 1rem;
+            background: #fee2e2;
+            border-left: 4px solid #b91c1c;
+            border-radius: 4px;
+            color: #7f1d1d;
+            font-size: 0.9rem;
+        }
+
+        .section-head button {
+            width: auto;
+            padding: 0.35rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        :focus-visible {
+            outline: 3px solid #1d4ed8;
+            outline-offset: 3px;
+        }
+
+        .dashboard-header,
+        .workspace-nav,
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dashboard-header { justify-content: space-between; }
+        .audit-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.5rem 0.75rem;
+            align-items: end;
+            margin-bottom: 0.75rem;
+        }
+        .audit-filters label { margin-top: 0; }
+        .audit-filters .actions { grid-column: 1 / -1; }
+        .pager { justify-content: space-between; margin-top: 0.5rem; }
+        .locked { color: #991b1b; font-weight: 600; }
+        .workspace-nav { margin: 1rem 0; }
+        .workspace-nav button, .dashboard-header button, .actions button { width: auto; }
+
+        .workspace-nav button, .secondary {
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+
+        .workspace-nav button:hover, .secondary:hover { background: #dbeafe; }
+        .workspace-nav button[aria-current="page"] { background: #1e3a8a; color: white; }
+
+        button:disabled { cursor: wait; opacity: 0.7; }
+        button[hidden] { display: none; }
+        form { max-width: 42rem; }
+        #ward-list, #esc-list { overflow-x: auto; }
+        #ward-list .actions { flex-wrap: nowrap; }
+        #ward-list .actions button { padding: 0.5rem 0.65rem; font-size: 0.85rem; }
+
+        @media (max-width: 38rem) {
+            .obs-grid { grid-template-columns: minmax(0, 1fr); }
+            input, select { font-size: 1rem; }
+            .section-head { gap: 0.5rem; }
+        }
+
+        .badge-overdue {
+            background: #b91c1c;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        tr.row-overdue td { background: #fef2f2; }
+        tr.row-overdue td:first-child { border-left: 5px solid #b91c1c; }
+
+        #esc-list {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+
+        #esc-list table.breakdown {
+            width: max-content;
+            min-width: 100%;
+            margin: 0;
+        }
+
+        #esc-list th,
+        #esc-list td {
+            white-space: nowrap;
+        }
+
+        #esc-list td:nth-child(6) {
+            white-space: normal;
+            min-width: 180px;
+            max-width: 240px;
+        }
+
+        #esc-list button { width: auto; padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+
+        tr.esc-High td:first-child { border-left: 5px solid #e62828; }
+        tr.esc-High td { background: #fef2f2; }
+        tr.esc-Medium td:first-child { border-left: 5px solid #fa8015; }
+        tr.esc-Medium td { background: #fff7ed; }
+        tr.esc-Low-medium td:first-child { border-left: 5px solid #f1a41f; }
+        tr.esc-Low-medium td { background: #fefce8; }
+
+        #ack-note {
+            width: 100%;
+            padding: 0.65rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            font: inherit;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="card" id="login-view">
+        <h1>CareSight</h1>
+        <p class="sub">Early Warning Score & Escalation Platform</p>
+
+        <div class="error" id="login-error" role="alert"></div>
+
+        <form id="login-form">
+            <label for="username">Username</label>
+            <input type="text" id="username" autocomplete="username" autocapitalize="none" required />
+
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password" required />
+
+            <button type="submit">Sign In</button>
+        </form>
+
+        <p style="margin-top: 0.75rem; text-align: center;">
+            <button type="button" class="secondary" id="forgot-toggle">Forgot password</button>
+        </p>
+
+        <form id="forgot-form" hidden style="margin-top: 0.75rem; border-top: 1px solid #e2e8f0; padding-top: 0.75rem;">
+            <p class="muted">Enter your username and a doctor will be asked to reset your password.</p>
+            <div class="error" id="forgot-error" role="alert"></div>
+            <div class="success" id="forgot-success" role="status"></div>
+            <label for="forgot-username">Account username</label>
+            <input type="text" id="forgot-username" autocomplete="username" autocapitalize="none" required />
+            <div class="actions">
+                <button type="submit" id="forgot-submit">Request Password Reset</button>
+                <button type="button" class="secondary" id="forgot-cancel">Cancel</button>
+            </div>
+        </form>
+
+        <div class="demo-box">
+            <div class="demo-title">Local demo accounts</div>
+            <div class="demo-grid">
+                <span>Nurse</span><code>nurse</code>
+                <span>Doctor</span><code>doctor</code>
+                <span>Password</span><code>password123</code>
+            </div>
+        </div>
+    </main>
+
+    <main class="card wide" id="dashboard-view" style="display: none;">
+        <header class="dashboard-header">
+            <div>
+                <span class="badge" id="user-role"></span>
+                <h1 id="welcome-name" tabindex="-1"></h1>
+            </div>
+            <button class="logout-btn" id="logout-button" type="button">Sign Out</button>
+        </header>
+        <nav class="workspace-nav" id="workspace-nav" aria-label="Workspace"></nav>
+        <div class="error" id="session-error" role="alert"></div>
+        <section id="admin-section" hidden aria-labelledby="admin-heading">
+            <h2 id="admin-heading" tabindex="-1">Administration</h2>
+            <div class="obs-grid">
+                <section aria-labelledby="staff-list-heading">
+                    <h3 id="staff-list-heading">Staff accounts</h3>
+                    <div class="error" id="staff-error" role="alert"></div>
+                    <div class="success" id="staff-success" role="status"></div>
+                    <div id="staff-list" role="region" aria-label="Staff accounts"></div>
+                    <form id="reset-staff-form" class="panel" hidden novalidate style="margin-top: 0.75rem;">
+                        <h4 style="margin-top: 0;">Reset password for <span id="reset-target-user"></span></h4>
+                        <label for="reset-new-password">New temporary password</label>
+                        <input type="password" id="reset-new-password" autocomplete="new-password" required/>
+                        <p class="muted">12-128 characters. Must not contain the username or be a common password.</p>
+                        <div class="actions">
+                            <button type="submit" id="reset-staff-submit">Set New Password</button>
+                            <button type="button" class="secondary" id="reset-staff-cancel">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+                <section aria-labelledby="ward-admin-heading">
+                    <h3 id="ward-admin-heading">Managed wards</h3>
+                    <div class="error" id="admin-ward-error" role="alert"></div>
+                    <div class="success" id="admin-ward-success" role="status"></div>
+                    <div id="admin-ward-list" role="region" aria-label="Managed wards"></div>
+                </section>
+            </div>
+            <div class="obs-grid">
+                <form id="staff-form" novalidate>
+                    <h3>Create staff account</h3>
+                    <label for="staff-username">Staff username</label>
+                    <input type="text" id="staff-username" autocomplete="off" required />
+                    <label for="staff-name">Full name</label>
+                    <input type="text" id="staff-name" autocomplete="name" required />
+                    <label for="staff-password">Initial password</label>
+                    <input type="password" id="staff-password" autocomplete="new-password" required />
+                    <p class="muted">12-128 characters. Must not contain the username or be a common password.</p>
+                    <label for="staff-role">Role</label>
+                    <select id="staff-role" required>
+                        <option value="">Select a role...</option>
+                        <option value="Nurse">Nurse (ward staff)</option>
+                        <option value="Doctor">Doctor (all wards and administration)</option>
+                    </select>
+                    <label for="staff-ward">Ward</label>
+                    <select id="staff-ward">
+                        <option value="">No ward</option>
+                    </select>
+                    <button id="staff-submit" type="submit">Create Staff Account</button>
+                </form>
+                <form id="admin-ward-form" novalidate>
+                    <h3>Create ward</h3>
+                    <label for="admin-ward-name">Ward name</label>
+                    <input type="text" id="admin-ward-name" required maxlength="80" />
+                    <button id="admin-ward-submit" type="submit">Create Ward</button>
+                </form>
+            </div>
+            <section aria-labelledby="signin-heading">
+                <div class="section-head">
+                    <h3 id="signin-heading">Failed sign-ins (last 24 hours)</h3>
+                    <button id="signin-refresh" type="button" class="secondary">Refresh failed sign-ins</button>
+                </div>
+                <p class="muted" id="signin-total" role="status"></p>
+                <div class="error" id="signin-error" role="alert"></div>
+                <div id="signin-summary" role="region" aria-label="Failed sign-ins by username" tabindex="0" style="overflow-x: auto;"></div>
+            </section>
+            <section aria-labelledby="audit-heading">
+                <div class="section-head">
+                    <h3 id="audit-heading">Audit log</h3>
+                    <button id="audit-refresh" type="button" class="secondary">Refresh audit log</button>
+                </div>
+                <form id="audit-filters" class="audit-filters" novalidate aria-label="Filter the audit log">
+                    <div>
+                        <label for="audit-action">Audit action</label>
+                        <select id="audit-action">
+                            <option value="">All actions</option>
+                            <option value="__failed">Failed sign-ins only</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="audit-user">Audit user</label>
+                        <input type="text" id="audit-user" autocomplete="off" autocapitalize="none" maxlength="100" />
+                    </div>
+                    <div>
+                        <label for="audit-since">From date</label>
+                        <input type="date" id="audit-since" />
+                    </div>
+                    <div>
+                        <label for="audit-until">To date</label>
+                        <input type="date" id="audit-until" />
+                    </div>
+                    <div class="actions">
+                        <button type="submit">Apply filters</button>
+                        <button type="button" id="audit-clear" class="secondary">Clear filters</button>
+                    </div>
+                </form>
+                <div class="error" id="audit-error" role="alert"></div>
+                <div id="audit-list" role="region" aria-label="Audit log" tabindex="0" style="overflow-x: auto;"></div>
+                <div class="actions pager">
+                    <button type="button" id="audit-prev" class="secondary">Previous page</button>
+                    <span id="audit-page" class="muted" role="status"></span>
+                    <button type="button" id="audit-next" class="secondary">Next page</button>
+                </div>
+                <p class="muted">Newest first, 25 per page. Entries older than 90 days are removed automatically.</p>
+            </section>
+        </section>
+
+        <div id="esc-section" style="display: none;">
+            <div class="section-head">
+                <h2 id="escalations-heading" tabindex="-1" style="font-size: 1.1rem; color: #991b1b;">Open Escalations</h2>
+                <div class="actions">
+                    <label for="esc-status-filter" class="muted" style="margin: 0;">Status</label>
+                    <select id="esc-status-filter">
+                        <option value="Open" selected>Open</option>
+                        <option value="Acknowledged">Acknowledged</option>
+                        <option value="">All</option>
+                    </select>
+                    <button id="esc-refresh" type="button">Refresh</button>
+                    <button id="esc-export" type="button" class="secondary">Download CSV</button>
+                </div>
+            </div>
+            <div class="error" id="esc-error" role="alert"></div>
+            <div id="esc-list"></div>
+            <section id="ack-panel" class="panel" hidden aria-labelledby="ack-heading">
+                <h3 id="ack-heading" style="margin-top: 0; font-size: 1rem; color: #1e3a8a;">Respond to Escalation</h3>
+                <p id="ack-target-info" class="muted"></p>
+                <label for="ack-note">Clinical action / response note</label>
+                <textarea id="ack-note" rows="3" maxlength="1000" placeholder="Describe clinical review or action taken..." required></textarea>
+                <div class="error" id="ack-error" role="alert"></div>
+                <div class="actions">
+                    <button id="ack-submit" type="button">Confirm &amp; Acknowledge</button>
+                    <button id="ack-cancel" type="button" class="secondary">Cancel</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="obs-section" style="display: none;">
+            <section id="patients-panel" aria-labelledby="patients-heading">
+                <div class="section-head">
+                    <h2 id="patients-heading" tabindex="-1" style="font-size: 1.1rem; color: #1e3a8a;">Ward List</h2>
+                    <select id="ward-filter" aria-label="Filter by ward">
+                        <option value="">All wards</option>
+                    </select>
+                </div>
+                <div id="ward-list" role="region" aria-label="Patient list" tabindex="0"></div>
+                <p id="ward-status" class="muted" role="status"></p>
+                <button id="retry-patients" class="secondary" type="button" hidden>Retry patient list</button>
+
+                <div id="trend-panel" class="panel" hidden>
+                    <div class="section-head">
+                        <h3 id="trend-heading" tabindex="-1" style="font-size: 1rem; color: #1e3a8a; margin: 0;">NEWS2 Score Trend - <span id="trend-patient-label"></span></h3>
+                        <button id="trend-close" type="button" class="secondary">Close trend</button>
+                    </div>
+                    <div id="trend-chart" style="margin-top: 0.75rem;"></div>
+                </div>
+
+
+                <details class="add-patient" id="add-patient">
+                    <summary id="patient-summary">Add patient</summary>
+                    <div class="error" id="patient-error" role="alert"></div>
+                    <div class="success" id="patient-success" role="status"></div>
+                    <form id="patient-form" novalidate>
+                        <div class="obs-grid">
+                            <div>
+                                <label for="pat-patient_id">Patient ID (synthetic)</label>
+                                <input type="text" id="pat-patient_id" required placeholder="e.g. P-001" />
+                            </div>
+                            <div>
+                                <label for="pat-name">Name</label>
+                                <input type="text" id="pat-name" required placeholder="Synthetic name" />
+                            </div>
+                            <div>
+                                <label for="pat-ward">Ward</label>
+                                <input type="text" id="pat-ward" required placeholder="e.g. Ward A" list="ward-options" />
+                                <datalist id="ward-options"></datalist>
+                            </div>
+                            <div>
+                                <label for="pat-bed">Bed</label>
+                                <input type="text" id="pat-bed" required placeholder="e.g. 4" />
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button id="patient-submit" type="submit">Add Patient</button>
+                            <button id="patient-cancel" class="secondary" type="button" hidden>Cancel edit</button>
+                        </div>
+                    </form>
+                </details>
+            </section>
+
+            <section id="observations-panel" hidden aria-labelledby="observations-heading">
+                <h2 id="observations-heading" tabindex="-1" style="font-size: 1.1rem; color: #1e3a8a;">Record Observation</h2>
+                <p class="muted">Select a patient and enter all seven observations.</p>
+                <div class="error" id="obs-error" role="alert"></div>
+
+                <form id="obs-form" novalidate>
+                    <div class="obs-grid">
+                        <div class="full">
+                            <label for="obs-patient_id">Patient</label>
+                            <select id="obs-patient_id" required>
+                                <option value="">Select a patient...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="obs-respiratory_rate">Respiratory rate (breaths/min)</label>
+                            <input type="number" id="obs-respiratory_rate" required min="1" max="60" placeholder="1 - 60" />
+                        </div>
+                        <div>
+                            <label for="obs-spo2">SpO2 (%)</label>
+                            <input type="number" id="obs-spo2" required min="50" max="100" placeholder="50 - 100" />
+                        </div>
+                        <div>
+                            <label for="obs-supplemental_oxygen">Supplemental oxygen?</label>
+                            <select id="obs-supplemental_oxygen" required>
+                                <option value="">Select...</option>
+                                <option value="false">No (room air)</option>
+                                <option value="true">Yes</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="obs-systolic_bp">Systolic BP (mmHg)</label>
+                            <input type="number" id="obs-systolic_bp" required min="40" max="300" placeholder="40 - 300" />
+                        </div>
+                        <div>
+                            <label for="obs-pulse">Pulse (beats/min)</label>
+                            <input type="number" id="obs-pulse" required min="20" max="250" placeholder="20 - 250" />
+                        </div>
+                        <div>
+                            <label for="obs-consciousness">Consciousness</label>
+                            <select id="obs-consciousness" required>
+                                <option value="">Select...</option>
+                                <option value="A">A - Alert</option>
+                                <option value="C">C - New confusion</option>
+                                <option value="V">V - Responds to voice</option>
+                                <option value="P">P - Responds to pain</option>
+                                <option value="U">U - Unresponsive</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="obs-temperature">Temperature (&deg;C)</label>
+                            <input type="number" step="any" id="obs-temperature" required min="30" max="43" placeholder="30.0 - 43.0" />
+                        </div>
+                    </div>
+                    <button type="submit">Save &amp; Score</button>
+                </form>
+
+                <div id="score-result" tabindex="-1" aria-label="Observation result" style="display: none;"></div>
+            </section>
+        </div>
+
+    </main>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+
+        function showView(view) {
+            document.getElementById('login-view').style.display = view === 'login' ? 'block' : 'none';
+            document.getElementById('dashboard-view').style.display = view === 'dashboard' ? 'block' : 'none';
+
+            loginError.style.display = 'none';
+        }
+
+        const workspaceNav = document.getElementById('workspace-nav');
+        const logoutButton = document.getElementById('logout-button');
+        const sessionError = document.getElementById('session-error');
+        const usernameInput = document.getElementById('username');
+        const panels = {
+            patients: ['Ward List', 'patients-panel', 'patients-heading'],
+            observations: ['Record Observation', 'observations-panel', 'observations-heading'],
+            escalations: ['Escalations', 'esc-section', 'escalations-heading'],
+            admin: ['Administration', 'admin-section', 'admin-heading']
+        };
+        let sessionToken = null;
+        let currentRole = null;
+        let sessionTimer;
+
+        const CLINICAL_ROLES = ['Nurse', 'Doctor'];
+
+        function isClinical(role) {
+            return CLINICAL_ROLES.includes(role);
+        }
+
+        function showMessage(element, message) {
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        function showPanel(key, focus = true) {
+            for (const [name, [, panelId]] of Object.entries(panels)) {
+                const panel = document.getElementById(panelId);
+                if (name === 'escalations') {
+                    panel.style.display = key === name ? 'block' : 'none';
+                } else {
+                    panel.hidden = key !== name;
+                }
+            }
+            for (const button of workspaceNav.querySelectorAll('button')) {
+                if (button.dataset.panel === key) button.setAttribute('aria-current', 'page');
+                else button.removeAttribute('aria-current');
+            }
+            if (focus) document.getElementById(panels[key][2]).focus();
+            if (key === 'escalations') loadEscalations().catch(() => {});
+            if (key === 'admin') refreshAdmin().catch(() => {});
+        }
+
+        workspaceNav.addEventListener('click', (event) => {
+            const button = event.target.closest('button[data-panel]');
+            if (button) showPanel(button.dataset.panel);
+        });
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const button = loginForm.querySelector('button[type="submit"]');
+            if (button.disabled) return;
+            button.disabled = true;
+            loginError.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: usernameInput.value.trim(),
+                        password: document.getElementById('password').value
+                    })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    showMessage(loginError, typeof data.detail === 'string' ? data.detail : 'Unable to sign in.');
+                    document.getElementById('password').focus();
+                    return;
+                }
+                showDashboard(data);
+            } catch {
+                showMessage(loginError, 'Unable to sign in. Check your connection and try again.');
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        function showDashboard(user) {
+            sessionToken = user.access_token;
+            currentRole = user.role;
+            const isStaff = isClinical(user.role);
+            const available = isStaff ? ['patients', 'observations', 'escalations'] : [];
+            if (user.role === 'Doctor') available.push('admin');
+
+            if (!available.length) {
+                clearSession('Your account does not have a CareSight workspace.');
+                return;
+            }
+
+            loginForm.reset();
+            sessionError.style.display = 'none';
+            showView('dashboard');
+            document.getElementById('user-role').textContent = user.ward && user.role === 'Nurse'
+                ? `${user.role} · ${user.ward}` : user.role;
+            const welcome = document.getElementById('welcome-name');
+            welcome.textContent = `Welcome, ${user.name}`;
+
+            document.getElementById('obs-section').style.display = isStaff ? 'block' : 'none';
+            workspaceNav.replaceChildren(...available.map(key => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = panels[key][0];
+                button.dataset.panel = key;
+                button.setAttribute('aria-controls', panels[key][1]);
+                return button;
+            }));
+            showPanel(available[0], false);
+            welcome.focus();
+            if (isStaff) refreshPatients();
+            if (user.role === 'Doctor') refreshAdmin();
+
+            const token = sessionToken;
+            if (Number.isFinite(user.expires_in) && user.expires_in > 0) {
+                sessionTimer = setTimeout(() => {
+                    if (token === sessionToken) endSession();
+                }, user.expires_in * 1000);
+            }
+        }
+
+        function endSession() {
+            clearSession('Your session has ended. Please sign in again.');
+        }
+
+        function clearSession(message) {
+            clearTimeout(sessionTimer);
+            sessionToken = null;
+            currentRole = null;
+            workspaceNav.replaceChildren();
+            document.getElementById('esc-list').replaceChildren();
+            document.getElementById('esc-section').style.display = 'none';
+            loginForm.reset();
+            resetObservationForm();
+            clearPatientData();
+            clearAdminData();
+            showView('login');
+            if (message) showMessage(loginError, message);
+            usernameInput.focus();
+            closeAckPanel();
+            trendPatient = null;
+            trendPanel.hidden = true;
+            document.getElementById('trend-chart').replaceChildren();
+        }
+
+        logoutButton.addEventListener('click', async () => {
+            logoutButton.disabled = true;
+            sessionError.style.display = 'none';
+            const token = sessionToken;
+            try {
+                const res = await apiFetch('/api/logout', { method: 'POST' });
+                if (!res.ok) throw new Error('Sign out failed');
+                clearSession();
+            } catch (error) {
+                if (token === sessionToken && !(error instanceof SessionEndedError)) {
+                    showMessage(sessionError, 'Unable to sign out. Check your connection and try again.');
+                    logoutButton.focus();
+                }
+            } finally {
+                logoutButton.disabled = false;
+            }
+        });
+
+        const staffForm = document.getElementById('staff-form');
+        const staffError = document.getElementById('staff-error');
+        const staffSuccess = document.getElementById('staff-success');
+        const staffList = document.getElementById('staff-list');
+        const staffRole = document.getElementById('staff-role');
+        const staffWard = document.getElementById('staff-ward');
+        const staffSubmit = document.getElementById('staff-submit');
+        const wardForm = document.getElementById('admin-ward-form');
+        const wardError = document.getElementById('admin-ward-error');
+        const wardSuccess = document.getElementById('admin-ward-success');
+        const wardListManaged = document.getElementById('admin-ward-list');
+        const wardSubmit = document.getElementById('admin-ward-submit');
+
+        function clearAdminData() {
+            staffForm.reset();
+            wardForm.reset();
+            staffError.style.display = 'none';
+            staffSuccess.style.display = 'none';
+            wardError.style.display = 'none';
+            wardSuccess.style.display = 'none';
+            staffList.replaceChildren();
+            wardListManaged.replaceChildren();
+            staffWard.replaceChildren(new Option('No ward', ''));
+            document.getElementById('audit-list').replaceChildren();
+            document.getElementById('signin-summary').replaceChildren();
+            document.getElementById('signin-total').textContent = '';
+            document.getElementById('audit-page').textContent = '';
+            document.getElementById('audit-filters').reset();
+            auditOffset = 0;
+        }
+
+        const AUDIT_LABELS = {
+            login: 'Signed in', login_failed: 'Failed sign-in', login_locked: 'Account locked', logout: 'Signed out',
+            patient_created: 'Patient added', patient_updated: 'Patient updated',
+            observation_recorded: 'Observation recorded', escalation_created: 'Escalation raised',
+            escalation_acknowledged: 'Escalation acknowledged', escalations_exported: 'Escalations exported',
+            staff_created: 'Staff account created', ward_created: 'Ward created', account_unlocked: 'Account unlocked',
+            password_reset_requested: 'Password reset requested', password_reset_completed: 'Password reset by doctor'
+        };
+        const AUDIT_PAGE_SIZE = 25;
+        let auditOffset = 0;
+        const auditFilters = document.getElementById('audit-filters');
+        const auditAction = document.getElementById('audit-action');
+        const auditUser = document.getElementById('audit-user');
+        const auditPrev = document.getElementById('audit-prev');
+        const auditNext = document.getElementById('audit-next');
+        auditAction.append(...Object.entries(AUDIT_LABELS).map(([value, label]) => new Option(label, value)));
+
+        function auditQuery() {
+            const params = new URLSearchParams({ limit: AUDIT_PAGE_SIZE, offset: auditOffset });
+            if (auditAction.value === '__failed') params.set('failed_only', 'true');
+            else if (auditAction.value) params.set('action', auditAction.value);
+            if (auditUser.value.trim()) params.set('username', auditUser.value.trim());
+            for (const [id, key] of [['audit-since', 'since'], ['audit-until', 'until']]) {
+                const value = document.getElementById(id).value;
+                if (value) params.set(key, value);
+            }
+            return params.toString();
+        }
+
+        function updateAuditPager(total, count) {
+            document.getElementById('audit-page').textContent = total
+                ? `Showing ${auditOffset + 1}-${auditOffset + count} of ${total}`
+                : 'No matching entries.';
+            auditPrev.disabled = auditOffset === 0;
+            auditNext.disabled = auditOffset + count >= total;
+        }
+
+        async function refreshAudit() {
+            const list = document.getElementById('audit-list');
+            const error = document.getElementById('audit-error');
+            error.style.display = 'none';
+            const res = await apiFetch(`/api/admin/audit?${auditQuery()}`);
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                showMessage(error, readApiError(data, 'Unable to load the audit log. Check the filters and try again.'));
+                list.replaceChildren();
+                updateAuditPager(0, 0);
+                return;
+            }
+            const page = await res.json();
+            if (!page.entries.length && page.total > 0 && auditOffset > 0) {
+                auditOffset = Math.floor((page.total - 1) / AUDIT_PAGE_SIZE) * AUDIT_PAGE_SIZE;
+                return refreshAudit();
+            }
+            updateAuditPager(page.total, page.entries.length);
+            if (!page.entries.length) {
+                list.innerHTML = '<p class="muted">No actions match these filters.</p>';
+                return;
+            }
+            const rows = page.entries.map(entry => {
+                const when = new Date(entry.at).toLocaleString([], { dateStyle: 'short', timeStyle: 'medium' });
+                const details = Object.entries(entry.details || {})
+                    .map(([key, value]) => `${key}: ${Array.isArray(value) ? value.join(', ') : value}`).join('; ');
+                return `<tr><td>${escapeHtml(when)}</td><td>${escapeHtml(entry.username || '—')}</td>
+                    <td>${escapeHtml(AUDIT_LABELS[entry.action] || entry.action)}</td>
+                    <td>${escapeHtml(entry.target || '—')}</td><td>${escapeHtml(details || '—')}</td></tr>`;
+            }).join('');
+            list.innerHTML = `<table class="breakdown" aria-label="Audit log entries">
+                <thead><tr><th scope="col">When</th><th scope="col">User</th><th scope="col">Action</th>
+                <th scope="col">Target</th><th scope="col">Details</th></tr></thead>
+                <tbody>${rows}</tbody></table>`;
+        }
+
+        function signInStatus(account) {
+            if (account.locked_for_seconds > 0) {
+                const minutes = Math.max(1, Math.ceil(account.locked_for_seconds / 60));
+                return [`Locked (${minutes} min left)`, true];
+            }
+            if (account.lockouts > 0) return [`Was locked ${account.lockouts} time${account.lockouts === 1 ? '' : 's'}`, false];
+            return ['Not locked', false];
+        }
+
+        async function refreshSignIns() {
+            const box = document.getElementById('signin-summary');
+            const total = document.getElementById('signin-total');
+            const error = document.getElementById('signin-error');
+            error.style.display = 'none';
+            const res = await apiFetch('/api/admin/audit/failed-sign-ins?hours=24');
+            if (!res.ok) {
+                box.replaceChildren();
+                total.textContent = '';
+                showMessage(error, 'Unable to load failed sign-ins.');
+                return;
+            }
+            const summary = await res.json();
+            box.replaceChildren();
+            if (!summary.total_attempts) {
+                total.textContent = 'No failed sign-ins in the last 24 hours.';
+                return;
+            }
+            const shown = summary.accounts.length < summary.total_accounts
+                ? ` The ${summary.accounts.length} usernames with the most attempts are shown.` : '';
+            total.textContent = `${summary.total_attempts} failed attempt${summary.total_attempts === 1 ? '' : 's'} on `
+                + `${summary.total_accounts} username${summary.total_accounts === 1 ? '' : 's'}; each username is one row.${shown}`;
+
+            const table = document.createElement('table');
+            table.className = 'breakdown';
+            table.setAttribute('aria-label', 'Failed sign-ins by username');
+            const header = table.createTHead().insertRow();
+            for (const label of ['Username', 'Attempts', 'Last attempt', 'Addresses', 'Status', 'Actions']) {
+                const th = document.createElement('th');
+                th.scope = 'col';
+                th.textContent = label;
+                header.append(th);
+            }
+            const body = table.createTBody();
+            for (const account of summary.accounts) {
+                const row = body.insertRow();
+                const name = account.username || '';
+                const [status, locked] = signInStatus(account);
+                const values = [
+                    name ? (account.known_account ? name : `${name} (no such account)`) : '(blank)',
+                    account.attempts,
+                    new Date(account.last_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'medium' }),
+                    account.addresses,
+                    status,
+                ];
+                for (const value of values) row.insertCell().textContent = String(value);
+                if (locked) row.cells[4].className = 'locked';
+                const actions = row.insertCell();
+                actions.className = 'actions';
+                const view = document.createElement('button');
+                view.type = 'button';
+                view.className = 'secondary';
+                view.textContent = 'View attempts';
+                view.dataset.auditUser = name;
+                view.setAttribute('aria-label', `View failed sign-ins for ${name || 'blank username'}`);
+                actions.append(view);
+                if (locked) {
+                    const unlock = document.createElement('button');
+                    unlock.type = 'button';
+                    unlock.textContent = 'Unlock';
+                    unlock.dataset.unlockUser = name;
+                    unlock.setAttribute('aria-label', `Unlock ${name}`);
+                    actions.append(unlock);
+                }
+            }
+            box.append(table);
+        }
+
+        document.getElementById('signin-summary').addEventListener('click', async (event) => {
+            const view = event.target.closest('button[data-audit-user]');
+            if (view) {
+                auditAction.value = '__failed';
+                auditUser.value = view.dataset.auditUser;
+                auditOffset = 0;
+                await refreshAudit().catch(() => {});
+                document.getElementById('audit-heading').scrollIntoView({ block: 'start' });
+                return;
+            }
+            const unlock = event.target.closest('button[data-unlock-user]');
+            if (!unlock) return;
+            unlock.disabled = true;
+            try {
+                const res = await apiFetch(`/api/admin/accounts/${encodeURIComponent(unlock.dataset.unlockUser)}/unlock`,
+                    { method: 'POST' });
+                if (!res.ok) throw new Error('Unlock failed');
+                await Promise.all([refreshSignIns(), refreshAudit()]);
+            } catch (error) {
+                if (!(error instanceof SessionEndedError)) {
+                    showMessage(document.getElementById('signin-error'), 'Unable to unlock this account.');
+                    unlock.disabled = false;
+                }
+            }
+        });
+
+        auditFilters.addEventListener('submit', (event) => {
+            event.preventDefault();
+            auditOffset = 0;
+            refreshAudit().catch(() => {});
+        });
+        document.getElementById('audit-clear').addEventListener('click', () => {
+            auditFilters.reset();
+            auditOffset = 0;
+            refreshAudit().catch(() => {});
+        });
+        auditPrev.addEventListener('click', () => {
+            auditOffset = Math.max(0, auditOffset - AUDIT_PAGE_SIZE);
+            refreshAudit().catch(() => {});
+        });
+        auditNext.addEventListener('click', () => {
+            auditOffset += AUDIT_PAGE_SIZE;
+            refreshAudit().catch(() => {});
+        });
+        document.getElementById('audit-refresh').addEventListener('click', () => refreshAudit().catch(() => {}));
+        document.getElementById('signin-refresh').addEventListener('click', () => refreshSignIns().catch(() => {}));
+
+        document.getElementById('esc-export').addEventListener('click', async (event) => {
+            const button = event.currentTarget;
+            const error = document.getElementById('esc-error');
+            error.style.display = 'none';
+            button.disabled = true;
+            try {
+                const status = document.getElementById('esc-status-filter').value;
+                const res = await apiFetch(`/api/escalations/export?status=${encodeURIComponent(status)}`);
+                if (!res.ok) throw new Error('Export failed');
+                const blob = await res.blob();
+                const match = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') || '');
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = match ? match[1] : 'caresight-escalations.csv';
+                document.body.append(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            } catch (err) {
+                if (!(err instanceof SessionEndedError)) showMessage(error, 'Unable to download the escalation summary.');
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        function readApiError(data, fallback) {
+            return typeof data.detail === 'string' ? data.detail : fallback;
+        }
+
+        function renderStaff(rows) {
+            staffList.replaceChildren();
+            if (!rows.length) {
+                const empty = document.createElement('p');
+                empty.className = 'muted';
+                empty.textContent = 'No staff accounts.';
+                staffList.append(empty);
+                return;
+            }
+            const table = document.createElement('table');
+            table.className = 'breakdown';
+            table.setAttribute('aria-label', 'Staff accounts');
+            const thead = table.createTHead();
+            const header = thead.insertRow();
+            for (const label of ['Username', 'Full name', 'Role', 'Ward', 'Password reset']) {
+                const th = document.createElement('th');
+                th.scope = 'col';
+                th.textContent = label;
+                header.append(th);
+            }
+            const tbody = table.createTBody();
+            for (const row of rows) {
+                const tr = tbody.insertRow();
+                for (const value of [
+                    row.username,
+                    row.name,
+                    row.role,
+                    row.ward || '-',
+                ]) {
+                    const td = tr.insertCell();
+                    td.textContent = String(value);
+                }
+                const actionTd = tr.insertCell();
+                if (row.reset_requested) {
+                    const badge = document.createElement('span');
+                    badge.className = 'risk risk-High';
+                    badge.textContent = 'Reset requested';
+                    actionTd.append(badge, ' ');
+                }
+                const resetBtn = document.createElement('button');
+                resetBtn.type = 'button';
+                resetBtn.className = 'secondary';
+                resetBtn.textContent = 'Reset password';
+                resetBtn.setAttribute('aria-label', `Reset password for ${row.username}`);
+                resetBtn.addEventListener('click', () => openStaffReset(row.username));
+                actionTd.append(resetBtn);
+            }
+            staffList.append(table);
+        }
+
+        function renderManagedWards(rows) {
+            wardListManaged.replaceChildren();
+            if (!rows.length) {
+                const empty = document.createElement('p');
+                empty.className = 'muted';
+                empty.textContent = 'No managed wards.';
+                wardListManaged.append(empty);
+                return;
+            }
+            const list = document.createElement('ul');
+            for (const ward of rows) {
+                const item = document.createElement('li');
+                item.textContent = ward;
+                list.append(item);
+            }
+            wardListManaged.append(list);
+        }
+
+        async function refreshAdmin() {
+            if (currentRole !== 'Doctor') return;
+            try {
+                const [staffResponse, wardResponse] = await Promise.all([
+                    apiFetch('/api/admin/staff'),
+                    apiFetch('/api/admin/wards'),
+                ]);
+                if (!staffResponse.ok || !wardResponse.ok) throw new Error('Unable to load administration');
+                const staffRows = await staffResponse.json();
+                const wardRows = await wardResponse.json();
+                renderStaff(staffRows);
+                renderManagedWards(wardRows);
+                refreshAudit().catch(() => {});
+                refreshSignIns().catch(() => {});
+                staffWard.replaceChildren(
+                    new Option('No ward', ''),
+                    ...wardRows.map(ward => new Option(ward, ward)),
+                );
+            } catch (error) {
+                if (!(error instanceof SessionEndedError)) {
+                    showMessage(staffError, 'Unable to load staff and ward information.');
+                }
+            }
+        }
+
+        staffRole.addEventListener('change', () => {
+            const requiresWard = staffRole.value === 'Nurse';
+            staffWard.required = requiresWard;
+        });
+
+        staffForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (staffSubmit.disabled) return;
+            staffError.style.display = 'none';
+            staffSuccess.style.display = 'none';
+            if (!staffForm.reportValidity()) return;
+            const role = staffRole.value;
+            if (role === 'Nurse' && !staffWard.value) {
+                showMessage(staffError, 'Nurses must be assigned to a ward.');
+                staffWard.focus();
+                return;
+            }
+            const body = {
+                username: document.getElementById('staff-username').value,
+                name: document.getElementById('staff-name').value,
+                password: document.getElementById('staff-password').value,
+                role,
+                ward: staffWard.value || null,
+            };
+            staffSubmit.disabled = true;
+            try {
+                const res = await apiFetch('/api/admin/staff', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showMessage(staffError, readApiError(data, 'Unable to create the staff account.'));
+                    return;
+                }
+                staffForm.reset();
+                showMessage(staffSuccess, `Staff account ${data.username} created.`);
+                await refreshAdmin();
+            } catch (error) {
+                if (!(error instanceof SessionEndedError)) {
+                    showMessage(staffError, 'Unable to create the staff account.');
+                }
+            } finally {
+                staffSubmit.disabled = false;
+            }
+        });
+
+        wardForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (wardSubmit.disabled) return;
+            wardError.style.display = 'none';
+            wardSuccess.style.display = 'none';
+            if (!wardForm.reportValidity()) return;
+            wardSubmit.disabled = true;
+            try {
+                const res = await apiFetch('/api/admin/wards', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: document.getElementById('admin-ward-name').value }),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showMessage(wardError, readApiError(data, 'Unable to create the ward.'));
+                    return;
+                }
+                wardForm.reset();
+                showMessage(wardSuccess, `Ward ${data.name} created.`);
+                await refreshAdmin();
+            } catch (error) {
+                if (!(error instanceof SessionEndedError)) {
+                    showMessage(wardError, 'Unable to create the ward.');
+                }
+            } finally {
+                wardSubmit.disabled = false;
+            }
+        });
+
+        const obsForm = document.getElementById('obs-form');
+        const obsError = document.getElementById('obs-error');
+        const scoreResult = document.getElementById('score-result');
+        const OBS_NUMBER_FIELDS = ['respiratory_rate', 'spo2', 'systolic_bp', 'pulse', 'temperature'];
+        const OBS_FIELDS = ['respiratory_rate', 'spo2', 'supplemental_oxygen', 'systolic_bp', 'pulse', 'consciousness', 'temperature'];
+
+        function resetObservationForm() {
+            obsForm.reset();
+            obsError.style.display = 'none';
+            scoreResult.style.display = 'none';
+            scoreResult.replaceChildren();
+            clearFieldErrors();
+        }
+
+        function clearFieldError(field) {
+            field.classList.remove('field-invalid');
+            field.removeAttribute('aria-invalid');
+            field.removeAttribute('aria-describedby');
+            document.getElementById(`${field.id}-error`)?.remove();
+        }
+
+        function clearFieldErrors(form = obsForm) {
+            form.querySelectorAll('.field-invalid').forEach(clearFieldError);
+        }
+
+        function markInvalid(fieldId, message, prefix = 'obs') {
+            const field = document.getElementById(`${prefix}-${fieldId}`);
+            if (!field) return;
+            clearFieldError(field);
+            const error = document.createElement('p');
+            error.id = `${field.id}-error`;
+            error.className = 'field-msg';
+            error.textContent = message;
+            field.classList.add('field-invalid');
+            field.setAttribute('aria-invalid', 'true');
+            field.setAttribute('aria-describedby', error.id);
+            field.after(error);
+        }
+
+        function showFieldErrors(form, prefix, errors) {
+            for (const [field, message] of Object.entries(errors)) markInvalid(field, message, prefix);
+            form.querySelector('[aria-invalid="true"]')?.focus();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = String(text);
+            return div.innerHTML.replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+        }
+
+        function observationErrors() {
+            const errors = {};
+            for (const id of ['patient_id', ...OBS_FIELDS]) {
+                const field = document.getElementById(`obs-${id}`);
+                const validity = field.validity;
+                if (validity.badInput) errors[id] = 'Enter a number.';
+                else if (validity.valueMissing) errors[id] = 'This field is required.';
+                else if (validity.stepMismatch) errors[id] = 'Enter a whole number.';
+                else if (validity.rangeUnderflow || validity.rangeOverflow) {
+                    errors[id] = `Enter a value between ${field.min} and ${field.max}.`;
+                }
+            }
+            return errors;
+        }
+
+        obsForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const button = obsForm.querySelector('button[type="submit"]');
+            if (button.disabled) return;
+            clearFieldErrors();
+            obsError.style.display = 'none';
+            scoreResult.style.display = 'none';
+
+            const errors = observationErrors();
+            if (Object.keys(errors).length) {
+                showMessage(obsError, 'Check the highlighted fields before saving.');
+                showFieldErrors(obsForm, 'obs', errors);
+                return;
+            }
+
+            const body = { patient_id: obsPatientSelect.value };
+            for (const id of OBS_FIELDS) {
+                const raw = document.getElementById(`obs-${id}`).value;
+                if (OBS_NUMBER_FIELDS.includes(id)) body[id] = Number(raw);
+                else if (id === 'supplemental_oxygen') body[id] = raw === 'true';
+                else body[id] = raw;
+            }
+
+            button.disabled = true;
+            try {
+                const res = await apiFetch('/api/observations', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+
+                if (res.status === 403) {
+                    showMessage(obsError, 'Your account does not have permission to record observations.');
+                    return;
+                }
+                if (!res.ok) {
+                    showMessage(obsError, data.errors ? 'Check the highlighted fields before saving.' : 'Unable to save the observation.');
+                    showFieldErrors(obsForm, 'obs', data.errors || {});
+                    return;
+                }
+
+                renderScore(data.score, data.escalation);
+                if (!document.getElementById('observations-panel').hidden) scoreResult.focus();
+                refreshWardList();
+                if (isClinical(currentRole)) loadEscalations().catch(() => {});
+                if (trendPatient === body.patient_id) loadScoreTrend(body.patient_id).catch(() => {});
+            } catch (error) {
+                if (!(error instanceof SessionEndedError)) {
+                    showMessage(obsError, 'Unable to confirm the save. Check your connection before trying again.');
+                }
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        function renderScore(score, escalation) {
+            const rows = score.breakdown.map(row => {
+                let raw = row.raw_value;
+                if (typeof raw === 'boolean') raw = raw ? 'Yes' : 'No (air)';
+                return `<tr class="${row.scores_three ? 'three' : ''}">
+                    <td>${escapeHtml(row.label)}</td><td>${escapeHtml(raw)}</td><td>${row.sub_score}</td></tr>`;
+            }).join('');
+
+            const due = new Date(score.next_observation_due).toLocaleString();
+            const dueText = score.hours_until_next_observation === 0 ? 'Continuous monitoring' : due;
+
+            const alertHtml = escalation ? `<div class="alert"><strong>Escalation raised</strong> for patient
+                ${escapeHtml(escalation.patient_id)} (${escapeHtml(escalation.risk_level)} risk, score ${escalation.total_score}).
+                The clinical team has been alerted.</div>` : '';
+
+            scoreResult.innerHTML = `
+                <h2 style="font-size: 1.1rem; color: #1e3a8a;">Observation saved</h2>
+                ${alertHtml}
+                <span class="risk risk-${score.risk_level.replace(/\s+/g, '-')}">${escapeHtml(score.risk_level)} risk</span>
+                <strong style="margin-left: 0.5rem;">Total score: ${score.total_score}</strong>
+                <table class="breakdown">
+                    <tr><th>Parameter</th><th>Value</th><th>Score</th></tr>
+                    ${rows}
+                    <tr><th colspan="2">Total</th><th>${score.total_score}</th></tr>
+                </table>
+                <div class="panel">
+                    <strong>Monitoring:</strong> ${escapeHtml(score.monitoring_frequency)}<br />
+                    <strong>Next observation due:</strong> ${escapeHtml(dueText)}<br />
+                    <strong>Escalation required:</strong> ${score.escalation_required ? 'YES' : 'No'}<br />
+                    <strong>Recommended response:</strong> ${escapeHtml(score.clinical_response)}
+                </div>`;
+            scoreResult.style.display = 'block';
+        }
+
+        const patientForm = document.getElementById('patient-form');
+        const patientError = document.getElementById('patient-error');
+        const patientSuccess = document.getElementById('patient-success');
+        const wardFilter = document.getElementById('ward-filter');
+        const wardList = document.getElementById('ward-list');
+        const obsPatientSelect = document.getElementById('obs-patient_id');
+
+        const wardStatus = document.getElementById('ward-status');
+        const retryPatients = document.getElementById('retry-patients');
+        const patientEditor = document.getElementById('add-patient');
+        const patientSummary = document.getElementById('patient-summary');
+        const patientSubmit = document.getElementById('patient-submit');
+        const patientCancel = document.getElementById('patient-cancel');
+        const patientFields = ['patient_id', 'name', 'ward', 'bed'];
+        let editingPatient = null;
+        let editTrigger = null;
+        let wardRequest = 0;
+
+        class SessionEndedError extends Error {}
+
+        async function apiFetch(url, options = {}) {
+            const token = sessionToken;
+            const res = await fetch(url, {
+                ...options,
+                headers: { ...(options.headers || {}), Authorization: `Bearer ${token}` }
+            });
+            if (token !== sessionToken) throw new SessionEndedError();
+            if (res.status === 401) {
+                endSession();
+                throw new SessionEndedError();
+            }
+            return res;
+        }
+
+        async function fetchList(url) {
+            const response = await apiFetch(url);
+            if (!response.ok) throw new Error('Unable to load list');
+            return response.json();
+        }
+
+        function setPatientEditor(patient = null, trigger = null) {
+            editingPatient = patient;
+            editTrigger = trigger;
+            patientForm.reset();
+            clearFieldErrors(patientForm);
+            patientError.style.display = 'none';
+            patientSuccess.style.display = 'none';
+            patientSummary.textContent = patient ? `Edit ${patient.patient_id}` : 'Add patient';
+            patientSubmit.textContent = patient ? 'Save Changes' : 'Add Patient';
+            patientCancel.hidden = !patient;
+            document.getElementById('pat-patient_id').readOnly = Boolean(patient);
+            if (patient) {
+                for (const field of patientFields) {
+                    document.getElementById(`pat-${field}`).value = patient[field];
+                }
+                patientEditor.open = true;
+                document.getElementById('pat-name').focus();
+            }
+        }
+
+        function clearPatientData() {
+            wardRequest++;
+            wardList.replaceChildren();
+            wardStatus.textContent = '';
+            retryPatients.hidden = true;
+            obsPatientSelect.replaceChildren(new Option('Select a patient...', ''));
+            wardFilter.replaceChildren(new Option('All wards', ''));
+            document.getElementById('ward-options').replaceChildren();
+            setPatientEditor();
+            patientEditor.open = false;
+        }
+
+        function showPatientLoadError() {
+            wardStatus.textContent = 'Unable to load the patient list.';
+            retryPatients.hidden = false;
+        }
+
+        async function refreshPatients(selectId) {
+            const token = sessionToken;
+            wardStatus.textContent = 'Loading patients…';
+            retryPatients.hidden = true;
+            try {
+                const [patientList, wards] = await Promise.all([
+                    fetchList('/api/patients'),
+                    fetchList('/api/wards')
+                ]);
+                if (token !== sessionToken) return;
+
+                const current = selectId || obsPatientSelect.value;
+                obsPatientSelect.replaceChildren(new Option('Select a patient...', ''), ...patientList.map(patient =>
+                    new Option(`${patient.patient_id} - ${patient.name} (${patient.ward}, bed ${patient.bed})`, patient.patient_id)));
+                obsPatientSelect.value = patientList.some(patient => patient.patient_id === current) ? current : '';
+
+                const chosenWard = wardFilter.value;
+                wardFilter.replaceChildren(new Option('All wards', ''), ...wards.map(ward => new Option(ward, ward)));
+                wardFilter.value = wards.includes(chosenWard) ? chosenWard : '';
+                document.getElementById('ward-options').replaceChildren(...wards.map(ward => new Option(ward, ward)));
+
+                await refreshWardList();
+            } catch (error) {
+                if (token === sessionToken && !(error instanceof SessionEndedError)) showPatientLoadError();
+            }
+        }
+
+        async function refreshWardList() {
+            const request = ++wardRequest;
+            const query = wardFilter.value ? `?ward=${encodeURIComponent(wardFilter.value)}` : '';
+            wardStatus.textContent = 'Loading patients…';
+            wardList.replaceChildren();
+            retryPatients.hidden = true;
+            try {
+                const rows = await fetchList(`/api/ward-list${query}`);
+                if (request !== wardRequest) return;
+                renderWardList(rows);
+            } catch (error) {
+                if (request === wardRequest && !(error instanceof SessionEndedError)) showPatientLoadError();
+            }
+        }
+
+        function renderWardList(rows) {
+            if (!rows.length) {
+                wardStatus.textContent = wardFilter.value ? 'No patients in this ward.' : 'No patients yet. Add a patient to get started.';
+                return;
+            }
+
+            wardStatus.textContent = `${rows.length} ${rows.length === 1 ? 'patient' : 'patients'}`;
+            const body = rows.map((row, index) => {
+                const id = escapeHtml(row.patient_id);
+                const risk = row.risk_level
+                    ? `<span class="risk risk-${escapeHtml(row.risk_level.replace(/\s+/g, '-'))}">${escapeHtml(row.risk_level)}</span>`
+                    : '<span class="risk risk-none">No observations</span>';
+                const last = row.last_observed_at
+                
+                    ? new Date(row.last_observed_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })
+                    : '—';
+
+                let nextDue = '—';
+                let isOverdue = false;
+                if (row.next_observation_due) {
+                    if (row.risk_level === 'High') {
+                        nextDue = '<span class="badge">Continuous</span>';
+                    } else {
+                        const dueDate = new Date(row.next_observation_due);
+                        const dueTime = dueDate.toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+                        if (dueDate < new Date()) {
+                            isOverdue = true;
+                            nextDue = `<span class="badge-overdue">OVERDUE</span> (${escapeHtml(dueTime)})`;
+                        } else {
+                            nextDue = escapeHtml(dueTime);
+                        }
+                    }
+                }
+
+                return `<tr class="${isOverdue ? 'row-overdue' : ''}">
+                    <td>${escapeHtml(row.ward)}</td><td>${escapeHtml(row.bed)}</td>
+                    <th scope="row">${id}</th><td>${escapeHtml(row.name)}</td>
+                    <td>${escapeHtml(row.total_score ?? '—')}</td><td>${risk}</td><td>${escapeHtml(last)}</td>
+                    <td>${nextDue}</td>
+                    <td><div class="actions">
+                        <button type="button" class="secondary" data-observe="${index}" aria-label="Record observation for ${id}">Observe</button>
+                        <button type="button" class="secondary" data-trend="${index}" aria-label="Show score trend for ${id}">Trend</button>
+                        <button type="button" class="secondary" data-edit="${index}" aria-label="Edit patient ${id}">Edit</button>
+                    </div></td></tr>`;
+            }).join('');
+
+            wardList.innerHTML = `<table class="breakdown" aria-label="Ward patients">
+                <thead><tr><th scope="col">Ward</th><th scope="col">Bed</th><th scope="col">Patient ID</th>
+                <th scope="col">Name</th><th scope="col">Score</th><th scope="col">Risk</th>
+                <th scope="col">Last observation</th><th scope="col">Next observation</th>
+                <th scope="col">Actions</th></tr></thead>
+                <tbody>${body}</tbody></table>`;
+
+            wardList.querySelectorAll('button[data-observe]').forEach(button => {
+                button.addEventListener('click', () => {
+                    obsPatientSelect.value = rows[button.dataset.observe].patient_id;
+                    showPanel('observations', false);
+                    obsPatientSelect.focus();
+                });
+            });
+            wardList.querySelectorAll('button[data-trend]').forEach(button => {
+                button.addEventListener('click', () => {
+                    trendTrigger = button;
+                    loadScoreTrend(rows[button.dataset.trend].patient_id, true).catch(() => {});
+                });
+            });
+            wardList.querySelectorAll('button[data-edit]').forEach(button => {
+                button.addEventListener('click', () => {
+                    if (!patientSubmit.disabled) setPatientEditor(rows[button.dataset.edit], button);
+                });
+            });
+        }
+
+        async function loadEscalations() {
+        
+            const escList = document.getElementById('esc-list');
+            const status = document.getElementById('esc-status-filter').value;
+            const label = status ? status : 'All';
+            document.getElementById('escalations-heading').textContent = `${label} Escalations`;
+            const query = status ? `?status=${encodeURIComponent(status)}` : '?status=';
+            const token = sessionToken;
+            const res = await apiFetch(`/api/escalations${query}`);
+            if (token !== sessionToken) return;
+            if (!res.ok) {
+                escList.innerHTML = '<p class="muted">Unable to load escalations.</p>';
+                return;
+            }
+            const items = await res.json();
+            if (items.length === 0) {
+                escList.innerHTML = `<p class="muted">No ${status ? label.toLowerCase() + ' ' : ''}escalations.</p>`;
+                return;
+            }
+            const rows = items.map(e => {
+                const where = e.ward ? `${e.ward}, bed ${e.bed}` : '-';
+                const raised = new Date(e.created_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+                const riskClass = `esc-${e.risk_level.replace(/\s+/g, '-')}`;
+                const actionCell = e.status === 'Open'
+                    ? `<button type="button" data-ack-id="${escapeHtml(e.id)}" data-patient-id="${escapeHtml(e.patient_id)}" aria-label="Respond to escalation for ${escapeHtml(e.patient_id)}">Respond</button>`
+                    : `<span class="muted">${escapeHtml(e.acknowledged_by || '')}${e.response_note ? ': ' + escapeHtml(e.response_note) : ''}</span>`;
+                return `<tr class="${riskClass}">
+                    <td><span class="risk risk-${e.risk_level.replace(/\s+/g, '-')}">${escapeHtml(e.risk_level)}</span></td>
+                    <td>${escapeHtml(e.total_score)}</td>
+                    <td>${escapeHtml(e.patient_id)}${e.patient_name ? ' - ' + escapeHtml(e.patient_name) : ''}</td>
+                    <td>${escapeHtml(where)}</td>
+                    <td>${escapeHtml(e.parameters_scoring_three.join(', ') || '-')}</td>
+                    <td>${escapeHtml(e.clinical_response)}</td>
+                    <td>${escapeHtml(raised)}</td>
+                    <td>${escapeHtml(e.recorded_by)}</td>
+                    <td><span class="badge">${escapeHtml(e.status)}</span></td>
+                    <td>${actionCell}</td></tr>`;
+            }).join('');
+            escList.innerHTML = `<table class="breakdown" aria-label="Escalations">
+                <thead><tr><th scope="col">Risk</th><th scope="col">Score</th><th scope="col">Patient</th>
+                <th scope="col">Location</th><th scope="col">Scored 3</th><th scope="col">Required response</th>
+                <th scope="col">Raised</th><th scope="col">By</th><th scope="col">Status</th>
+                <th scope="col">Action / Details</th></tr></thead>
+                <tbody>${rows}</tbody></table>`;
+        }
+        let currentAckID = null;
+
+        let trendPatient = null;
+        let trendTrigger = null;
+        let ackTrigger = null;
+        const ackPanel = document.getElementById('ack-panel');
+        const ackError = document.getElementById('ack-error');
+        const ackNote = document.getElementById('ack-note');
+        const ackSubmit = document.getElementById('ack-submit');
+        const trendPanel = document.getElementById('trend-panel');
+
+        function openAckPanel(escId, patientId, trigger) {
+            currentAckID = escId;
+            ackTrigger = trigger;
+            document.getElementById('ack-target-info').textContent = `Acknowledging escalation ${escId} for patient ${patientId}`;
+            ackNote.value = '';
+            ackError.style.display = 'none';
+            ackPanel.hidden = false;
+            ackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            ackNote.focus();
+        }
+
+        function closeAckPanel() {
+            currentAckID = null;
+            ackPanel.hidden = true;
+            if (ackTrigger?.isConnected) ackTrigger.focus();
+            ackTrigger = null;
+        }
+
+        async function submitAcknowledge() {
+            if (ackSubmit.disabled) return;
+            ackError.style.display = 'none';
+            const note = ackNote.value.trim();
+
+            if (!note) {
+                showMessage(ackError, 'Enter a clinical response note before confirming.');
+                ackNote.focus();
+                return;
+            }
+
+            ackSubmit.disabled = true;
+            try {
+                const res = await apiFetch(`/api/escalations/${encodeURIComponent(currentAckID)}/acknowledge`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ response_note: note })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    showMessage(ackError, typeof data.detail === 'string' ? data.detail : 'Unable to acknowledge escalation.');
+                    if (res.status === 409) loadEscalations().catch(() => {});
+                    return;
+                }
+                ackTrigger = null;
+                closeAckPanel();
+                await loadEscalations();
+                document.getElementById('escalations-heading').focus();
+            } catch (error) {
+                if (error instanceof SessionEndedError) return;
+                showMessage(ackError, 'Network error while acknowledging escalation.');
+            } finally {
+                ackSubmit.disabled = false;
+            }
+        }
+
+        function closeTrend() {
+            trendPatient = null;
+            trendPanel.hidden = true;
+            document.getElementById('trend-chart').replaceChildren();
+            if (trendTrigger?.isConnected) trendTrigger.focus();
+            trendTrigger = null;
+        }
+
+        async function loadScoreTrend(patientId, focus = false) {
+            const token = sessionToken;
+            const chart = document.getElementById('trend-chart');
+            trendPatient = patientId;
+            document.getElementById('trend-patient-label').textContent = patientId;
+            chart.innerHTML = '<p class="muted">Loading trend…</p>';
+            trendPanel.hidden = false;
+            if (focus) document.getElementById('trend-heading').focus();
+
+            const res = await apiFetch(`/api/patients/${encodeURIComponent(patientId)}/observations`);
+            if (token !== sessionToken || trendPatient !== patientId) return;
+            if (!res.ok) {
+                chart.innerHTML = '<p class="muted">Unable to load observation history.</p>';
+                return;
+            }
+            const history = await res.json();
+            if (history.length === 0) {
+                chart.innerHTML = '<p class="muted">No observations recorded for this patient.</p>';
+                return;
+            }
+            const sorted = [...history].sort((a, b) =>
+                a.observation.recorded_at.localeCompare(b.observation.recorded_at)
+            );
+
+            const w = 560, h = 160, pad = 28;
+            const maxScore = Math.max(10, ...sorted.map(item => item.score.total_score));
+            const riskColors = { Low: '#16a34a', 'Low-medium': '#ca8a04', Medium: '#ea580c', High: '#dc2626' };
+
+            const points = sorted.map((item, i) => {
+                const x = sorted.length === 1
+                    ? w / 2
+                    : pad + (i / (sorted.length - 1)) * (w - 2 * pad);
+                const y = h - pad - (item.score.total_score / maxScore) * (h - 2 * pad);
+                const time = new Date(item.observation.recorded_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                return { x, y, total: item.score.total_score, risk: item.score.risk_level, time };
+            });
+
+            const polyline = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+            const dots = points.map(p => {
+                const color = riskColors[p.risk] || '#2563eb';
+                return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="${color}" stroke="white" stroke-width="1.5">
+                            <title>${escapeHtml(p.time)} - Score: ${p.total} (${escapeHtml(p.risk)})</title>
+                        </circle>
+                        <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${p.total}</text>
+                        <text x="${p.x.toFixed(1)}" y="${h - 6}" text-anchor="middle" font-size="10" fill="#64748b">${escapeHtml(p.time)}</text>`;
+            }).join('');
+            const summary = points.map(p => `${p.time}: ${p.total} (${p.risk})`).join(', ');
+
+            chart.innerHTML = `
+            <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${escapeHtml(`NEWS2 scores over time: ${summary}`)}" style="width:100%; height: auto; background: white; border: 1px solid #e2e8f0; border-radius: 6px;">
+                <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#cbd5e1" />
+                <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h - pad}" stroke="#cbd5e1" />
+                ${points.length > 1 ? `<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="${polyline}" />` : ''}
+                ${dots}
+            </svg>
+            <p class="muted" style="margin: 0.4rem 0 0;">Showing ${points.length} observation(s).</p>`;
+        }
+
+        document.getElementById('esc-status-filter').addEventListener('change', () => loadEscalations().catch(() => {}));
+        document.getElementById('esc-refresh').addEventListener('click', () => loadEscalations().catch(() => {}));
+        document.getElementById('esc-list').addEventListener('click', (event) => {
+            const button = event.target.closest('button[data-ack-id]');
+            if (button) openAckPanel(button.dataset.ackId, button.dataset.patientId, button);
+        });
+        ackSubmit.addEventListener('click', submitAcknowledge);
+        document.getElementById('ack-cancel').addEventListener('click', closeAckPanel);
+        document.getElementById('trend-close').addEventListener('click', closeTrend);
+
+        wardFilter.addEventListener('change', refreshWardList);
+        retryPatients.addEventListener('click', () => refreshPatients());
+        patientCancel.addEventListener('click', () => {
+            const trigger = editTrigger;
+            setPatientEditor();
+            patientEditor.open = false;
+            (trigger?.isConnected ? trigger : patientSummary).focus();
+        });
+
+        for (const form of [obsForm, patientForm]) {
+            form.addEventListener('input', (event) => {
+                if (event.target.matches('.field-invalid')) clearFieldError(event.target);
+            });
+        }
+
+        patientForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (patientSubmit.disabled) return;
+            clearFieldErrors(patientForm);
+            patientError.style.display = 'none';
+            patientSuccess.style.display = 'none';
+
+            const body = {};
+            const errors = {};
+            const patient = editingPatient;
+            for (const field of patientFields) {
+                if (patient && field === 'patient_id') continue;
+                body[field] = document.getElementById(`pat-${field}`).value.trim();
+                if (!body[field]) errors[field] = 'This field is required.';
+            }
+            if (Object.keys(errors).length) {
+                showMessage(patientError, 'Check the highlighted fields before saving.');
+                showFieldErrors(patientForm, 'pat', errors);
+                return;
+            }
+
+            patientSubmit.disabled = true;
+            patientCancel.disabled = true;
+            try {
+                const url = patient ? `/api/patients/${encodeURIComponent(patient.patient_id)}` : '/api/patients';
+                const res = await apiFetch(url, {
+                    method: patient ? 'PATCH' : 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                if (patient && [404, 405, 501].includes(res.status)) {
+                    showMessage(patientError, 'Patient updates are unavailable. The record or update endpoint could not be found.');
+                    return;
+                }
+                if (res.status === 403) {
+                    showMessage(patientError, 'Your account does not have permission to save patients.');
+                    return;
+                }
+
+                const data = res.status === 204 ? { ...patient, ...body } : await res.json();
+                if (!res.ok) {
+                    const message = typeof data.detail === 'string' ? data.detail : 'Unable to save the patient.';
+                    showMessage(patientError, message);
+                    showFieldErrors(patientForm, 'pat', data.errors || {});
+                    return;
+                }
+
+                setPatientEditor();
+                showMessage(patientSuccess, `Patient ${data.patient_id} ${patient ? 'updated' : 'added'}.`);
+                if (!document.getElementById('patients-panel').hidden) {
+                    document.getElementById('pat-patient_id').focus();
+                }
+                await refreshPatients(data.patient_id);
+            } catch (error) {
+                if (!(error instanceof SessionEndedError)) {
+                    showMessage(patientError, 'Unable to confirm the save. Check your connection before trying again.');
+                }
+            } finally {
+                patientSubmit.disabled = false;
+                patientCancel.disabled = false;
+            }
+        });
+        const forgotToggle = document.getElementById('forgot-toggle');
+        const forgotForm = document.getElementById('forgot-form');
+        const forgotError = document.getElementById('forgot-error');
+        const forgotSuccess = document.getElementById('forgot-success');
+
+        forgotToggle.addEventListener('click', () => {
+            forgotError.style.display = 'none';
+            forgotSuccess.style.display = 'none';
+            forgotForm.hidden = !forgotForm.hidden;
+            if (!forgotForm.hidden) {
+                document.getElementById('forgot-username').value = usernameInput.value.trim();
+                document.getElementById('forgot-username').focus();
+            }
+        });
+
+        document.getElementById('forgot-cancel').addEventListener('click', () => {
+            forgotForm.hidden = true;
+        });
+
+        forgotForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            forgotError.style.display = 'none';
+            forgotSuccess.style.display = 'none';
+            const username = document.getElementById('forgot-username').value.trim();
+            if (!username) {
+                showMessage(forgotError, 'Please enter your username.');
+                return;
+            }
+            try {
+                const res = await fetch('/api/forgot-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    showMessage(forgotError, readApiError(data, 'Unable to submit password reset request.'));
+                    return;
+                }
+                forgotForm.reset();
+                showMessage(forgotSuccess, data.detail || 'Administrator notified.');
+            } catch {
+                showMessage(forgotError, 'Unable to reach the server. Check your connection and try again.');
+            }
+        });
+
+        const resetStaffForm = document.getElementById('reset-staff-form');
+        let resetTargetUsername = null;
+
+        function openStaffReset(username) {
+            resetTargetUsername = username;
+            staffError.style.display = 'none';
+            staffSuccess.style.display = 'none';
+            document.getElementById('reset-target-user').textContent = username;
+            document.getElementById('reset-new-password').value = '';
+            resetStaffForm.hidden = false;
+            document.getElementById('reset-new-password').focus();
+        }
+
+        document.getElementById('reset-staff-cancel').addEventListener('click', () =>{
+            resetTargetUsername = null;
+            resetStaffForm.hidden = true;
+        });
+         
+        resetStaffForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!resetTargetUsername) return;
+            staffError.style.display = 'none';
+            staffSuccess.style.display = 'none';
+            const password = document.getElementById('reset-new-password').value;
+            try{
+                const res = await apiFetch(`/api/admin/staff/${encodeURIComponent(resetTargetUsername)}/reset-password`,{
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    showMessage(staffError, readApiError(data, 'Unable to reset password.'));
+                    return;
+                }
+                const doneUser = resetTargetUsername;
+                resetTargetUsername = null;
+                resetStaffForm.hidden = true;
+                resetStaffForm.reset();
+                showMessage(staffSuccess, `Password updated for ${doneUser}.`);
+                await refreshAdmin();
+            } catch (error) {
+                if (!(error instanceof SessionEndedError)) {
+                    showMessage(staffError, 'Unable to reset password.');
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
